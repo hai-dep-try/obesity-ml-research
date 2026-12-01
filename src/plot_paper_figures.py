@@ -299,6 +299,62 @@ def plot_sp1_literature_benchmark() -> Path:
     return out
 
 
+def plot_pipeline_a_brier() -> Path:
+    """Plot multiclass Brier Score comparison across all 9 Pipeline A models (N=423)."""
+    df = pd.read_csv(RESULTS_DIR / "extended_comparison.csv")
+    df = df.sort_values("brier", ascending=True).reset_index(drop=True)
+
+    name_map = {
+        "SoftVoting_CB_XGB_LR": "Soft Voting (CB+XGB+LR)",
+        "XGBoost_Tuned": "XGBoost Tuned",
+        "XGBoost_HoTuAn": "XGBoost (HoTuAn)",
+        "CatBoost": "CatBoost (Chính)",
+        "LogisticRegression": "Logistic Regression",
+        "RandomForest": "Random Forest",
+        "KNN_Tuned": "KNN Tuned (Manhattan)",
+        "KNN": "KNN (Baseline)",
+        "NaiveBayes": "Naive Bayes",
+    }
+    labels = [name_map.get(m, m) for m in df["model"]]
+    colors = []
+    for m in df["model"]:
+        if m == "SoftVoting_CB_XGB_LR":
+            colors.append("#2a9d8f")
+        elif m in {"XGBoost_Tuned", "XGBoost_HoTuAn", "CatBoost"}:
+            colors.append("#1b4965")
+        elif m == "NaiveBayes":
+            colors.append("#e76f51")
+        else:
+            colors.append("#4ea8de")
+
+    fig, ax = plt.subplots(figsize=(9.6, 4.8))
+    y = np.arange(len(df))
+    bars = ax.barh(y, df["brier"], color=colors, height=0.66)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=9.2)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1.24)
+    ax.set_xlabel("Brier Score đa lớp (thấp hơn = hiệu chuẩn xác suất tốt hơn)")
+    ax.set_title("Hiệu chuẩn xác suất (Brier Score) — Pipeline A (Split 80:20, N = 423)", fontweight="bold", pad=10)
+    ax.grid(axis="x", linestyle=":", alpha=0.5)
+
+    for bar, val, acc in zip(bars, df["brier"], df["accuracy_pct"]):
+        ax.text(
+            val + 0.014,
+            bar.get_y() + bar.get_height() / 2,
+            f"{val:.4f}  (Acc {acc:.2f}%)",
+            va="center",
+            fontsize=8.3,
+            fontweight="bold",
+        )
+
+    fig.tight_layout()
+    out = FIGURES_DIR / "brier_comparison_pipelineA.png"
+    fig.savefig(out, dpi=220)
+    plt.close(fig)
+    return out
+
+
 def main() -> None:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     outputs = [
@@ -307,6 +363,7 @@ def main() -> None:
         plot_f_classify_critique(),
         plot_per_class_f1_heatmap(),
         plot_sp1_literature_benchmark(),
+        plot_pipeline_a_brier(),
     ]
     for path in outputs:
         print("Saved:", path)

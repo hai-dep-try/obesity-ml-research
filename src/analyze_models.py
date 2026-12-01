@@ -27,6 +27,7 @@ from xgboost import XGBClassifier
 from src.evaluate import (
     FIGURES_DIR,
     RESULTS_DIR,
+    compute_brier_multiclass,
     compute_metrics,
     metrics_to_percent_row,
 )
@@ -137,15 +138,21 @@ def run_error_and_correlation_analysis() -> dict:
     per_class_f1: dict[str, np.ndarray] = {}
     err_pair_rows: list[dict] = []
 
+    class_idx = np.arange(len(labels))
     for name, clf in models.items():
         clf.fit(X_train, y_train)
         pred = np.asarray(clf.predict(X_test)).ravel().astype(int)
-        proba = clf.predict_proba(X_test)
+        proba = np.asarray(clf.predict_proba(X_test), dtype=float)
+        clf_classes = np.asarray(getattr(clf, "classes_", class_idx)).ravel()
+        if not np.array_equal(clf_classes, class_idx):
+            order = [int(np.where(clf_classes == c)[0][0]) for c in class_idx]
+            proba = proba[:, order]
         preds[name] = pred
         probas[name] = proba
 
         m = compute_metrics(y_test, pred)
         row = metrics_to_percent_row(name, m)
+        row["brier"] = round(compute_brier_multiclass(y_test, proba, class_idx), 4)
         n_err = int((pred != y_test).sum())
         row["n_errors"] = n_err
         paper_key = "KNN" if name == "KNN_Tuned" else name
@@ -185,6 +192,7 @@ def run_error_and_correlation_analysis() -> dict:
     sv_pred = sv_proba.argmax(axis=1)
     sv_metrics = compute_metrics(y_test, sv_pred)
     sv_row = metrics_to_percent_row("SoftVoting_CB_XGB_LR", sv_metrics)
+    sv_row["brier"] = round(compute_brier_multiclass(y_test, sv_proba, class_idx), 4)
     sv_row["n_errors"] = int((sv_pred != y_test).sum())
     sv_row["paper_accuracy_pct"] = None
     sv_row["delta_accuracy_pp"] = None
@@ -290,7 +298,7 @@ def run_error_and_correlation_analysis() -> dict:
     plt.close(fig)
 
     print("=== EXTENDED COMPARISON ===")
-    print(comp_df[["model", "accuracy_pct", "precision_pct", "recall_pct", "f1_pct", "n_errors"]].to_string(index=False))
+    print(comp_df[["model", "accuracy_pct", "precision_pct", "recall_pct", "f1_pct", "brier", "n_errors"]].to_string(index=False))
     print("\n=== PREDICTION AGREEMENT (%) ===")
     print(agree_df.to_string())
     print("\n=== ERROR CORRELATION (r_err) ===")

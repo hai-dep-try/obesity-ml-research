@@ -40,6 +40,27 @@ def evaluate(y_true, y_pred, labels: Iterable[str] | None = None) -> dict[str, f
     return compute_metrics(y_true, y_pred)
 
 
+def compute_brier_multiclass(
+    y_true,
+    y_proba,
+    classes: Sequence[Any] | None = None,
+) -> float:
+    """Multiclass Brier score: mean across samples of sum_c (p_ic - y_ic)^2."""
+    proba = np.asarray(y_proba, dtype=float)
+    y_arr = np.asarray(y_true)
+    if proba.ndim != 2 or len(proba) != len(y_arr):
+        raise ValueError(
+            f"Expected 2D probability array with {len(y_arr)} rows, got {proba.shape}"
+        )
+    cls_arr = np.arange(proba.shape[1]) if classes is None else np.asarray(list(classes))
+    if len(cls_arr) != proba.shape[1]:
+        raise ValueError(
+            f"classes length ({len(cls_arr)}) != proba columns ({proba.shape[1]})"
+        )
+    onehot = (y_arr[:, None] == cls_arr[None, :]).astype(float)
+    return float(np.mean(np.sum((proba - onehot) ** 2, axis=1)))
+
+
 def metrics_to_percent_row(model_name: str, metrics: dict[str, float]) -> dict[str, Any]:
     return {
         "model": model_name,
