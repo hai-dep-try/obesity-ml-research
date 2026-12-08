@@ -253,4 +253,3 @@ Nhóm thực hiện kiểm chứng trực tiếp bằng thực nghiệm đối c
 Theo đúng quy định tại Mục II đề tài nghiên cứu giữa kỳ môn Trí tuệ Nhân tạo:
 * Toàn bộ mã nguồn, thiết kế thực nghiệm, quá trình phân tích số liệu và các phát hiện phản biện khoa học trong dự án này do các thành viên trong nhóm trực tiếp xây dựng, kiểm chứng và chịu trách nhiệm học thuật.
 * Các công cụ AI (như Claude, ChatGPT) chỉ được sử dụng với vai trò trợ lý hỗ trợ tra cứu cú pháp thư viện, gợi ý định dạng Markdown/LaTeX và rà soát lỗi chính tả.
-* Mọi tương tác chuyên môn với công cụ AI đều được nhóm ghi chép đầy đủ, minh bạch tại thư mục [`ai_log/`](ai_log/) (Sản phẩm 3).
