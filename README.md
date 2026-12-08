@@ -47,9 +47,7 @@ Cấu trúc dự án được chuẩn hóa theo phong cách nghiên cứu tái l
 | [`data/`](data/) | Dữ liệu cục bộ (được `.gitignore` bảo vệ, tự động tải qua script; xem [`data/README.md`](data/README.md)) |
 | [`notebooks/`](notebooks/) | Các sổ tay Jupyter chạy theo quy trình: `01_eda` $\rightarrow$ `02_baseline` $\rightarrow$ `03_main_model` |
 | [`results/`](results/) | Bảng số liệu thực nghiệm (`.csv`, `.json`) và các biểu đồ phân tích trực quan ([`results/figures/`](results/figures/)) |
-| [`reports/`](reports/) | Các báo cáo nghiên cứu markdown: [`san_pham_1_khao_sat.md`](reports/san_pham_1_khao_sat.md), [`san_pham_2_nghien_cuu.md`](reports/san_pham_2_nghien_cuu.md), [`ket_luan_sau_khi_thuc_nghiem_tu_bai_bao_nay.md`](reports/ket_luan_sau_khi_thuc_nghiem_tu_bai_bao_nay.md) |
-| `Sản phẩm 1–2 (.pdf)` | Hai báo cáo bài báo khoa học biên dịch bằng LuaLaTeX ([Sản phẩm 1](Sản%20phẩm%201%20–%20Báo%20cáo%20khảo%20sát%20và%20lựa%20chọn%20phương%20pháp.pdf), [Sản phẩm 2](Sản%20phẩm%202%20-%20Báo%20cáo%20phần%20Thực%20nghiệm.pdf)) |
-| [`ai_log/`](ai_log/) | **Sản phẩm 3:** Nhật ký minh bạch hóa việc sử dụng AI theo quy định của môn học ([`ai_log/README.md`](ai_log/README.md)) |
+| [`reports/`](reports/) | Có các sản phẩm 1, 2, 3 theo yêu cầu bài tập. |
 | [`docs/`](docs/) | Tài liệu đề bài (`AI_Midterm_Project.pdf`) và các bài báo khoa học tham chiếu gốc (`.pdf`) |
 | `CITATION.cff` | Tệp siêu dữ liệu trích dẫn chuẩn hóa của dự án |
 | `LICENSE` | Giấy phép mã nguồn mở MIT |
