@@ -233,12 +233,12 @@ Nhóm thực hiện kiểm chứng trực tiếp bằng thực nghiệm đối c
 **Nhóm 1 — Môn học Trí tuệ Nhân tạo (Research Track)**  
 *Khoa Công nghệ Thông tin, Trường Đại học Công nghệ — Đại học Quốc gia Hà Nội (VNU-UET)*
 
-* **Thành viên nhóm:** Nhóm 1 ([`@hai-dep-try`](https://github.com/hai-dep-try) — Ninh Đức Hải, [`@chử minh`](https://github.com/chuducminnh) — Chử Đức Minh, [`@HoTuAn2007`](https://github.com/HoTuAn2007) — Hồ Tú An, Đặng Đình Đức)
+* **Thành viên nhóm:** Nhóm 1 ([`@hai-dep-try`](https://github.com/hai-dep-try) — Ninh Đức Hải, [`@chử minh`](https://github.com/chuducminnh) — Chử Đức Minh, [`@HoTuAn2007`](https://github.com/HoTuAn2007) — Hồ Tú An, [`@Ducci1337`](https://github.com/Ducci1337) Đặng Đình Đức )
 * **Phân công nghiên cứu:**
-  * **Ninh Đức Hải:** Xây dựng kiến trúc repo & pipeline tiền xử lý, tái lập **CatBoost & 4 baseline** (Maulana et al., 2024), chuẩn hóa **XGBoost**, **Soft Voting**, **BMI Ablation**, phân tích tương quan lỗi, phản biện toán học Naive Bayes/LR, biên soạn báo cáo LaTeX & `ai_log/`.
-  * **Chử Đức Minh:** Khảo sát & triển khai mạng **ANN 3 tầng + Bayesian Optimization** và đối chứng **Logistic Regression** (Yagin et al., 2023), hoàn thiện 10-trial metrics & phản biện `F-Classify`.
-  * **Hồ Tú An:** Biên soạn khảo sát ban đầu (Sản phẩm 1), thử nghiệm **XGBoost** (`HoTuAn` params), tham gia tinh chỉnh `prepare()` và chạy **Bayesian Optimization** cho 3 bộ Top-5.
-  * **Đặng Đình Đức:** Xây dựng, tinh chỉnh `GridSearchCV` 5-Fold cho mô hình **KNN Tuned** (`manhattan, k=3, distance`, đạt **87.71%**) và xuất bộ kết quả chuẩn hóa.
+  * **Ninh Đức Hải:** Xây dựng kiến trúc repo & pipeline tiền xử lý, tái lập **CatBoost & 4 baseline** (Maulana et al., 2024), chuẩn hóa **XGBoost**, **Soft Voting**, **BMI Ablation**, phân tích tương quan lỗi, phản biện toán học Naive Bayes/LR,hỗ trợ chuyển các báo cáo sản phẩm 1 và sản phẩm 2 sang LaTeX.
+  * **Chử Đức Minh:** Khảo sát & triển khai mạng **ANN 3 tầng + Bayesian Optimization** và đối chứng **Logistic Regression** (Yagin et al., 2023), hoàn thiện 10-trial metrics & phản biện `F-Classify`, biên soạn khảo sát ban đầu (Sản phẩm 2).
+  * **Hồ Tú An:** Biên soạn khảo sát ban đầu (Sản phẩm 1), thử nghiệm **XGBoost** (`HoTuAn` params), tham gia tinh chỉnh `prepare()` và chạy **Bayesian Optimization** cho 3 bộ Top-5, chuẩn bị phần slide thuyết trình.
+  * **Đặng Đình Đức:** Xây dựng, tinh chỉnh `GridSearchCV` 5-Fold cho mô hình **KNN Tuned** (`manhattan, k=3, distance`, đạt **87.71%**) và xuất bộ kết quả chuẩn hóa, bổ sung thêm lý thuyết các mô hình vào sản phẩm 2, biên soạn sản phẩm 3. 
 
 ---
 
